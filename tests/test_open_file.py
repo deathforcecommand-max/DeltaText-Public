@@ -13,7 +13,7 @@ class OpenFileTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.root = Path(self.folder.name)
+        self.root = Path(self.folder.name).resolve()
         self.engine = Interpreter(base_directory=self.root, output_fn=lambda _: None)
 
     def test_create_then_open_with_variable_spaces_and_unicode(self):
@@ -78,7 +78,7 @@ class OpenFileTests(unittest.TestCase):
 class RestoredOpenTests(unittest.TestCase):
     def test_user_notepad_example_launches_once_without_other_output(self):
         with tempfile.TemporaryDirectory() as folder:
-            path=Path(folder)/'notepad.exe';path.touch();output=[]
+            path=Path(folder).resolve()/'notepad.exe';path.touch();output=[]
             source=(Path(__file__).resolve().parents[1]/'examples/make/Open Notepad.dt').read_text()
             source=source.replace('C:/Windows/System32/notepad.exe',path.as_posix())
             with patch('deltatext.stdlib.files.os.startfile',create=True) as launch:
@@ -112,7 +112,7 @@ class RestoredOpenTests(unittest.TestCase):
             def poll(self):pass
             def pause(self,engine,token,reason):self.pauses.append(token.line);self.breakpoints.clear()
         with tempfile.TemporaryDirectory() as folder:
-            path=Path(folder)/'app.exe';path.touch();session=Session()
+            path=Path(folder).resolve()/'app.exe';path.touch();session=Session()
             with patch('deltatext.stdlib.files.os.startfile',create=True) as launch:
                 DebugInterpreter(session,base_directory=folder,output_fn=lambda _:None).run('if true\nend if\nthen do\nopen file "app.exe"\nend then do')
                 launch.assert_called_once_with(str(path),'open')

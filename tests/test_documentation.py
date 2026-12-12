@@ -23,6 +23,12 @@ class DocumentationExamplesTests(unittest.TestCase):
                     from deltatext.compiler import compile_source
                     compile_source(match[1])
                     continue  # The desktop suite executes and renders it.
+                if re.search(r'\b(?:audio|game2d)\.(?:sound|music)\s*\(',match[1]):
+                    from PySide6.QtMultimedia import QMediaDevices
+                    if not QMediaDevices.audioOutputs():
+                        from deltatext.compiler import compile_source
+                        compile_source(match[1])
+                        continue  # Hosted runners have no physical audio device; syntax remains checked.
                 with self.subTest(document=document.name, example=index), tempfile.TemporaryDirectory() as folder:
                     # The audio guide explicitly expects a caller-supplied WAV.
                     # Use real, silent PCM so automated documentation checks do not

@@ -23,14 +23,14 @@ class OpenIntegrationTests(unittest.TestCase):
 
     def test_academy_cannot_launch_applications(self):
         with tempfile.TemporaryDirectory() as folder:
-            files=ExerciseFiles(folder);(Path(folder)/'notes.txt').touch()
+            files=ExerciseFiles(folder);(Path(folder).resolve()/'notes.txt').touch()
             with patch('deltatext.stdlib.files.os.startfile',create=True) as launch:
                 with self.assertRaisesRegex(FileProblem,'regular Studio editor'):files.perform('open','notes.txt')
                 launch.assert_not_called()
 
     def test_worker_launches_once_and_keeps_source_protection(self):
         with tempfile.TemporaryDirectory() as folder:
-            path=Path(folder)/'notepad.exe';path.touch();events=[]
+            path=Path(folder).resolve()/'notepad.exe';path.touch();events=[]
             source='if true\nend if\nthen do\nopen file "notepad.exe"\nend then do'
             with patch('deltatext.stdlib.files.os.startfile',create=True) as launch:
                 code=run_request({'source':source,'filename':'demo.dt','directory':folder,'protected':[str(path)]},lambda:None,events.append)

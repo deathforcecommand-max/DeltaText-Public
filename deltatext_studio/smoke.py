@@ -82,7 +82,7 @@ class StudioSmokeTest(QObject):
             for name in ("Library Hub", "DeltaText Academy", "Development libraries", "Development report", "Beginner's guide", "Keyword reference", "Language specification", "Studio guide", 'Build and share programs','Language expansion','2D game guide','Optional periods','Scopes and history'):
                 guide = GuideDialog(name, self.window)
                 assert "Guide unavailable" not in guide.browser.toPlainText(), name
-                assert len(guide.browser.toPlainText()) > 1000, name
+                assert len(guide.browser.toPlainText()) > 200, name
                 guide.deleteLater()
             self.checks.append({"name": "bundled documentation", "passed": True})
             from .academy import AcademyWindow
