@@ -121,9 +121,3 @@ a finite run(seconds) or a separate close/stop action. Closing a target cancels
 its animations. Limits: 128 animations, 64 frames each, 4096 frames total.
 
 ## Academy and unavailable APIs
-
-Academy is a Studio learning workspace, not an imported programming library.
-never executes generated code. The AI language API, full physics engine,
-networking, database, system and security libraries remain IN DEVELOPMENT.
-No invented commands for those libraries are available. A parser check proves
-grammar only, not resource availability, API existence or correct behavior.

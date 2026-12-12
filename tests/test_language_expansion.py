@@ -105,7 +105,7 @@ class LanguageExpansionTests(unittest.TestCase):
 class ModulesAndManagedFilesTests(unittest.TestCase):
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup)
-        self.root=Path(self.folder.name)
+        self.root=Path(self.folder.name).resolve()
     def run_code(self,source):
         out=[]; engine=Interpreter(base_directory=self.root,output_fn=out.append).run(source,'main.dt')
         return out,engine

@@ -1,10 +1,5 @@
 # Syntax colors — update 0.6.1
 
-This release is numbered **0.6.1** at the user's request, following the prior
-build labelled Studio 0.7.0. It retains that build's language features and AI.
-The initial color update left grammar unchanged. The subsequently authorized
-WHEN follow-up adds the conditional alias documented below.
-
 ## What was wrong
 
 The new words were present in the previous build, but scopes inherited the
@@ -64,12 +59,6 @@ Existing registry resolution still gates specialized libraries and dependencies.
 General sees implemented libraries; unavailable libraries keep In Development.
 Existing Alpha/Beta statuses and runtime allowlists are unchanged.
 
-The existing parser, diagnostics, preview repairs and debugger already recognize
-the new language features; regression checks preserve them. Corrected examples in
-repair/guide views use the same scanner. AI continues indexing the existing
-specification, keyword reference, scope guide, verified examples and source/tests.
-Its backend and model settings are unchanged; known model limitations remain.
-
 ## Files and validation
 
 Changed: catalogue/metadata, syntax scanner, completion styles, versions, README,
@@ -122,8 +111,3 @@ then do.
     print "The ordinary condition matched".
 end then do.
 ```
-
-Completion, automatic endings/indentation, local-name visibility, diagnostics,
-repair previews, guides and AI reference instructions include WHEN. Its AST and
-runtime are the existing IF system, so debugger and exporter use the same paths.
-See when-was-fix-validation.json for the follow-up gate and executable results.

@@ -23,9 +23,9 @@ class MakeTests(unittest.TestCase):
     def test_file_creation_never_overwrites_and_accepts_text_paths(self):
         self.e.run('make file named text soldiers.txt end text\nwrite "saved" to file "soldiers.txt"')
         with self.assertRaises(DeltaTextError):self.e.run('make file "soldiers.txt"')
-        self.assertEqual((Path(self.folder.name)/'soldiers.txt').read_text(),'saved')
+        self.assertEqual((Path(self.folder.name).resolve()/'soldiers.txt').read_text(),'saved')
         self.e.run('create file "old.txt". make file named "new.txt".')
-        self.assertEqual((Path(self.folder.name)/'old.txt').read_bytes(),(Path(self.folder.name)/'new.txt').read_bytes())
+        self.assertEqual((Path(self.folder.name).resolve()/'old.txt').read_bytes(),(Path(self.folder.name).resolve()/'new.txt').read_bytes())
     def test_history_scope_failed_and_skipped_creation(self):
         self.e.run('global make table named soldier\nthen if soldier was created\nprint "created"\nend then if\nif true\nlocal make table named temporary\ncheck if temporary was created,store in exists\nprint exists\nend if\nif false\nmake table named skipped\nend if\ncheck if skipped was created,store in absent\nprint absent')
         self.assertEqual(self.output,['created','true','false'])
@@ -61,7 +61,7 @@ class MakeTests(unittest.TestCase):
         self.assertFalse(self.e.scope.lookup('evaluated').value);self.assertFalse(self.e.gui_backend.windows)
     def test_existing_protected_file_service_is_used(self):
         from deltatext_studio.worker import ProtectedFiles
-        path=Path(self.folder.name)/'source.dt';path.write_text('print "safe"')
+        path=Path(self.folder.name).resolve()/'source.dt';path.write_text('print "safe"')
         self.e.files=ProtectedFiles(self.folder.name,[str(path)])
         with self.assertRaises(DeltaTextError):self.e.run('make file named "source.dt"')
         self.assertEqual(path.read_text(),'print "safe"')
@@ -85,7 +85,7 @@ class MakeTests(unittest.TestCase):
     def test_make_audio_uses_existing_loader_and_resource_history(self):
         import wave
         from PySide6.QtMultimedia import QMediaDevices
-        with wave.open(str(Path(self.folder.name)/'tone.wav'),'wb') as f:
+        with wave.open(str(Path(self.folder.name).resolve()/'tone.wav'),'wb') as f:
             f.setnchannels(1);f.setsampwidth(2);f.setframerate(8000);f.writeframes(b'\0\0'*800)
         if not QMediaDevices.audioOutputs():return
         try:
@@ -101,7 +101,7 @@ class MakeTests(unittest.TestCase):
             self.assertIn(kind,self.e.gui_backend.elements)
         for kind in ('panel','scroll'):
             self.e.run(f'make {kind} named container using gui.{kind}("{kind}",0,0,100,100)')
-        image=QImage(4,4,QImage.Format.Format_ARGB32);image.fill(0xff00ff00);image.save(str(Path(self.folder.name)/'image.png'))
+        image=QImage(4,4,QImage.Format.Format_ARGB32);image.fill(0xff00ff00);image.save(str(Path(self.folder.name).resolve()/'image.png'))
         self.e.run('make image named label using gui.image("picture","image.png",0,0,30,30)\nmake image named texture using graphics.image("image.png")\nmake sprite named sprite using graphics.sprite("sprite",texture,0,0,30,30)')
         self.assertEqual(self.e.scope.lookup('sprite').value['name'],'sprite')
     def test_argument_side_effect_cannot_allocate_into_a_new_permanent_destination(self):

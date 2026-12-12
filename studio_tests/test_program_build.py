@@ -15,7 +15,7 @@ from studio_tests.test_stage3 import wait_until
 class StudioProgramBuildTests(unittest.TestCase):
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup)
-        self.root=Path(self.folder.name)
+        self.root=Path(self.folder.name).resolve()
         self.template=self.root/'template'; self.template.mkdir()
         self.layout={'format':FORMAT,'language_version':__version__,'source_offset':64,'metadata_offset':SOURCE_CAPACITY+96}
         runtime=self.template/'DeltaText Runtime.exe'

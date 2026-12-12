@@ -9,7 +9,7 @@ from deltatext_studio.window import StudioWindow
 class ExplorerTests(unittest.TestCase):
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup)
-        self.root=Path(self.folder.name)
+        self.root=Path(self.folder.name).resolve()
         self.project=self.root/'project'; self.project.mkdir()
         for name in ('first.dt','second.DT','notes.txt','program.exe','helper.py'):
             (self.project/name).write_text('print "Ready".')

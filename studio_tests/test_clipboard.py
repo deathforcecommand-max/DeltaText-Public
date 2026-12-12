@@ -15,7 +15,7 @@ from deltatext_studio.window import StudioWindow
 class ClipboardTests(unittest.TestCase):
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory()
-        self.window=StudioWindow(Path(self.folder.name)/'preferences.json')
+        self.window=StudioWindow(Path(self.folder.name).resolve()/'preferences.json')
         self.window.preferences['live_check']=False; self.window.apply_preferences()
         self.window.show(); self.window.activateWindow(); APP.processEvents()
         self.editor=self.window.current_editor()

@@ -77,11 +77,6 @@ THEN IF and CHECK, as well as Boolean expressions. Checks do not clear history.
 There are no background monitors or waits. Clicked, moved, damaged and other
 future library actions are **not implemented**.
 
-Printed matching uses one actual formatted print payload, including internal
-newlines, excluding the automatic final terminal newline. It is exact and case
-sensitive, not a substring search. Prompts, diagnostics, debugger and AI messages
-do not count. The subject must be text, not an implicit Boolean.
-
 Creation, failed assignments and assigning the same value do not count as a
 change. Whole collections also observe successful content changes through aliases.
 Tables support individual property history. Individual list-index history is

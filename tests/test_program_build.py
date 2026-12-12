@@ -15,7 +15,7 @@ class ProgramBuildTests(unittest.TestCase):
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.root=Path(self.folder.name)
+        self.root=Path(self.folder.name).resolve()
         self.template=self.root/'runtime'; self.template.mkdir()
         self.runtime=self.template/'DeltaText Runtime.exe'
         self.layout={'format':FORMAT,'language_version':__version__,

@@ -89,7 +89,7 @@ class ConditionChoiceTests(unittest.TestCase):
         self.assertEqual(self.output,['nested','then','do','else when'])
 
     def test_while_functions_and_modules(self):
-        (Path(self.folder.name)/'choose.dt').write_text('function allowed(x). check if x is 1,2,store in result. return result. end function.',encoding='utf-8')
+        (Path(self.folder.name).resolve()/'choose.dt').write_text('function allowed(x). check if x is 1,2,store in result. return result. end function.',encoding='utf-8')
         self.run_code('import "choose.dt" as choose. let x=1. while x is 1 or 2. print choose.allowed(x). set x=x+1. end while.')
         self.assertEqual(self.output,['true','true'])
 

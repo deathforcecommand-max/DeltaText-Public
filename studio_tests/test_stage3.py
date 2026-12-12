@@ -64,7 +64,7 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual((error["line"], error["filename"]), (2, "example.dt"))
 
     def test_file_io_and_open_source_protection(self):
-        source_path = Path(self.folder.name) / "main.dt"
+        source_path = Path(self.folder.name).resolve() / "main.dt"
         source_path.write_text("print 1.")
         source = "write text data end text to file text result.txt end text. read file text result.txt end text, store in value. print value."
         self.runner.start(self.request(source))
@@ -79,7 +79,7 @@ class ExecutionTests(unittest.TestCase):
     def test_syntax_check_does_not_execute(self):
         self.runner.start(self.request("write text x end text to file text should-not-exist.txt end text.", mode="check"))
         wait_until(lambda: not self.runner.active)
-        self.assertFalse((Path(self.folder.name) / "should-not-exist.txt").exists())
+        self.assertFalse((Path(self.folder.name).resolve() / "should-not-exist.txt").exists())
 
     def test_double_start_is_rejected(self):
         self.runner.start(self.request("while true. end while.", max_steps=1_000_000_000))

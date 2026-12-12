@@ -19,7 +19,7 @@ class DesktopReliabilityTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.root = Path(self.folder.name)
+        self.root = Path(self.folder.name).resolve()
 
     def test_output_burst_is_drained_before_completion(self):
         runner = ProgramRunner()

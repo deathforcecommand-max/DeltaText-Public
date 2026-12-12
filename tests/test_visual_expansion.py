@@ -30,7 +30,7 @@ class VisualExpansionTests(unittest.TestCase):
         self.assertLess(image.pixelColor(round(85*ratio),round(85*ratio)).green(),50)
         game.resize(120,110);self.assertEqual(game.window.width(),120)
     def test_image_unload_budget_and_permanent_guards(self):
-        image=QImage(4,4,QImage.Format.Format_ARGB32);image.fill(Qt.GlobalColor.red);image.save(str(Path(self.folder.name)/'x.png'))
+        image=QImage(4,4,QImage.Format.Format_ARGB32);image.fill(Qt.GlobalColor.red);image.save(str(Path(self.folder.name).resolve()/'x.png'))
         self.engine.run('import graphics. let image=graphics.image("x.png"). let p=graphics.sprite("p",image,0,0,10,10).')
         with self.assertRaises(DeltaTextError):self.engine.run('call graphics.unload(image).')
         self.engine.run('call graphics.remove(p). call graphics.unload(image).')

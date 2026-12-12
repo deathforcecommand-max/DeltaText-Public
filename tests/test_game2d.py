@@ -57,7 +57,7 @@ class Game2DTests(unittest.TestCase):
     def test_transparent_scaled_rotated_sprite(self):
         from PySide6.QtGui import QImage,QColor
         image=QImage(10,10,QImage.Format.Format_ARGB32); image.fill(QColor(255,0,0,128))
-        image.save(str(Path(self.folder.name)/'sprite.png'))
+        image.save(str(Path(self.folder.name).resolve()/'sprite.png'))
         self.engine.run('import game2d. call game2d.window("Sprite",100,100). let image=game2d.image("sprite.png"). let p=game2d.sprite("p",image,20,20,40,20). set p.rotation=90. call game2d.run(2).')
         image=self.game().window.grab().toImage(); ratio=image.devicePixelRatio()
         color=image.pixelColor(round(40*ratio),round(30*ratio))
@@ -93,7 +93,7 @@ class Game2DTests(unittest.TestCase):
         import wave
         from PySide6.QtMultimedia import QMediaDevices
         from PySide6.QtTest import QTest
-        with wave.open(str(Path(self.folder.name)/'tone.wav'),'wb') as sound:
+        with wave.open(str(Path(self.folder.name).resolve()/'tone.wav'),'wb') as sound:
             sound.setnchannels(1); sound.setsampwidth(2); sound.setframerate(8000)
             sound.writeframes(b'\0\0'*800)
         self.engine.run('import game2d. call game2d.window("Audio API",100,100).')

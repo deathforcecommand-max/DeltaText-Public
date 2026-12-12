@@ -128,29 +128,6 @@ runtime entries require supported members and a factory; duplicate IDs and
 module names are rejected. Registering something as available is a trusted
 developer action and still requires actual tests and release review.
 
-Runtime factories load only when a DeltaText program imports the library.
-Packaging automatically includes registered factory modules. Displaying the
-hub does not instantiate the editor or import library runtimes, Qt Multimedia,
-or AI models. Graphics and Audio point to game2d rather than duplicating it.
-The existing game2d runtime remains responsible for its own lazy resource setup.
-
-`projects.py` handles project manifests and recent paths. `hub.py` handles the
-startup UI, project creation, library selection and navigation into the existing
-`StudioWindow`. The editor retains its original execution/debug/build paths.
-There are no new third-party dependencies, network services or AI backend.
-The existing local AI repair from the coordinated 0.5 update is included: the
-streaming, diagnostic explanations and explicit source-context controls remain.
-only when the user opens its tab or explicitly requests it, as before.
-
-For future AI integration, `StudioWindow.assistant_context` and the
-`environment_changed` signal expose environment, effective library IDs and
-runtime module names. A future conversation owner can register a navigation
-guard to cancel Home or project changes before any work is stopped. The existing
-assistant now receives environment/library metadata without automatically
-attaching editor source. Returning Home keeps the panel and conversation; a
-running AI request requires an explicit Stop approval. If either the AI prompt
-or program-stop prompt is declined, neither request is stopped.
-
 ## Test this update
 
 1. Launch the main EXE. Verify General is selected, then search for Mathematics.
@@ -178,78 +155,15 @@ The Audio starter expects a compatible PCM WAV named `sound.wav`; without it,
 the starter explains what to supply. Game and Graphics starters open a window
 until closed or stopped. The hub does not scan disk to find arbitrary projects.
 
-Future libraries should add actual runtime behavior, tests and examples before
-their status becomes BETA. Future AI integration should consume the provided
-context and navigation guards without loading models at startup. Add explicit
-compatibility/version negotiation only when multiple installed library versions
-exist; do not advertise an installer or dependency download that does not exist.
-
 ## Release validation and changed files — December 6, 2026
-
-Before edits, the original suites ran: 179 core/game tests passed, 114 Studio
-tests passed with one filesystem-permission skip, and 35 review tests passed.
-Git checkpoint `d6d20ea` and tag `fallback-before-library-hub` preserve that point.
-Checkpoint `0ad030f` saves the implemented hub and coordinated AI integration.
-
-The release suites contain **391 tests**: 201 language/registry/AI tests, 155
-Studio tests, and 35 review tests. They pass on the prepared Windows environment,
-including its real Qt rendering/audio checks. The filesystem test also passes
-when run with the release permissions. The core suite also works without Qt:
-193 pass and eight optional Qt/game tests are skipped in that environment.
-Temporary localhost test servers verify AI streaming and cancellation without
-
-The Windows package is checked in isolation with Python removed from PATH:
-**21 Studio checks** cover hub startup/selection/project reopening, documentation,
-AI initialization and streaming, editor assistance, interpreter/input, files,
-source imports, game2d, Stop, diagnostics, optional periods, debugger and export.
-**17 exported-program checks** verify the packaged runtime. The bundled source
-verification compares all 46 bundled DeltaText, Studio and AI Python modules
-to current source, including the final project-context fix. Release reports
-and checksums are saved beside the release in `dist/studio-0.6.0` and the main
-executable in `dist`.
-
-The visual review caught toolbar overflow hiding the restored AI shortcut; its
-action now appears near the beginning of the toolbar. The new Home controls use
-green selection colors. Another regression check ensures large optional source
-attachments cannot push the small project-environment context out of the AI
-prompt. The Windows recent-path test compares paths without assuming the OS
-will preserve capitalization. Navigation tests verify that Cancel on a later tab
-does not discard tabs previously marked Discard in the same navigation attempt.
 
 New files:
 
-- `deltatext/catalog.py`: shared library and instruction metadata, resolution and lazy factories.
-- `deltatext_studio/projects.py`: atomic local manifests and recent paths.
-- `deltatext_studio/hub.py`: startup UI, creation and optional-library dialogs.
-- `deltatext_studio/hub_smoke.py`: source/frozen startup-to-editor checks.
-- `tests/test_catalog.py`, `studio_tests/test_hub.py`: registry/project/hub regressions.
-- `docs/library-hub.md`: guide, implementation decisions and this report.
-  `tests/test_ai.py`, `studio_tests/test_ai.py`, `docs/deltatext-ai.md`.
-
 Modified files:
-
-- `deltatext/stdlib/libraries.py`, `game2d.py`: re-export catalog docs; dispatch registered factories without changing existing runtime APIs.
-- `deltatext_studio/intelligence.py`, `editor.py`: use the catalog and selected-library import suggestions.
-- `deltatext_studio/dialogs.py`: registry-backed local guide list.
-- `deltatext_studio/window.py`: existing editor integration, Home, environment context, library settings and transactional navigation protection; preserve AI.
-- `deltatext_studio/app.py`: normal lazy hub startup and CLI `.dt` compatibility.
-- `deltatext_studio/__init__.py`: Studio version 0.6.0; language remains 0.5.0.
-- `deltatext_studio/smoke.py`, `verify_studio_exe.py`: preserve AI checks and verify the new hub route.
-- `build_studio.py`, `build_program_runtime.py`: collect registered factories and preserve the AI evaluation asset.
-- `pyproject.toml`: preserve the AI package and its evaluation data in source installations.
-- `README.md`, `docs/studio-guide.md`, `docs/studio-validation.md`: opening/navigating the new hub and recording current release validation.
 
 No lexer, parser, language grammar, debugger implementation, resource limits,
 or executable export format was changed. Generated EXEs, test logs and private
 preferences remain ignored by Git. Nothing is published online.
-
-The final package also passed all **21 checks using the native Windows UI**.
-Both the hub and editor were visually inspected, including the restored AI
-toolbar entry and tab. The installed main EXE matches the verified versioned
-build. The previous AI-enabled 0.5 executable is preserved as
-`dist/Fallback DeltaText.exe files/DeltaText Studio-before-0.6.exe`; the repaired
-`dist/studio-0.5.0/DeltaText Studio.exe` is also unchanged. Save any current work
-and reopen the main `dist/DeltaText Studio.exe` to see the new startup screen.
 
 Final executable SHA-256:
 

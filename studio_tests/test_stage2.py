@@ -14,7 +14,7 @@ class DocumentTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.path = Path(self.folder.name) / "program.dt"
+        self.path = Path(self.folder.name).resolve() / "program.dt"
 
     def test_load_save_preserves_bom_and_mixed_literal_newlines(self):
         data = b"\xef\xbb\xbfprint text first\r\nsecond\nthird end text.\r\n"

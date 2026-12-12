@@ -89,14 +89,6 @@ the existing files.exists API. WAS created means a named binding/property was
 created; it is not a permanent file audit log. Resource playback history remains
 separate from creation.
 
-DT2501 explains unsupported types, missing clauses and mismatched constructors.
-A clearly missing named in MAKE TABLE offers an explicit Preview Suggested Fix;
-ambiguous choices such as GUI versus Graphics are not repaired automatically.
-MAKE shares CREATE's syntax color. Existing variables named make and members
-such as animation.make remain valid. The new Academy lesson uses the actual
-restricted interpreter, four reviewed hints and explicit solutions. AI references
-teach these verified forms without changing the local backend or executing code.
-
 This MAKE checkout/build is separate from the concurrent OPEN update. No OPEN,
 REMOVE, CHANGE, SHOW or HIDE statement is added by this update. Existing library
 members with those names remain available.

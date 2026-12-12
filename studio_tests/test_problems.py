@@ -42,7 +42,7 @@ class ProblemsTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.window = StudioWindow(settings_path=Path(self.folder.name)/'prefs.json')
+        self.window = StudioWindow(settings_path=Path(self.folder.name).resolve()/'prefs.json')
         self.window.set_project(self.folder.name)
         self.editor = self.window.current_editor()
 
@@ -186,7 +186,7 @@ class ProblemsTests(unittest.TestCase):
         self.assertEqual(self.window.problems.items[0]['code'], 'DT2003')
 
     def test_check_repairs_use_display_offsets_and_keep_original_newlines(self):
-        path = Path(self.folder.name) / 'mixed.dt'
+        path = Path(self.folder.name).resolve() / 'mixed.dt'
         original = 'print("first\u2028second").\r\npritn("Hi").\r\n'
         path.write_bytes(original.encode('utf-8'))
         editor = self.window.open_file(path)

@@ -94,7 +94,7 @@ class GUITests(unittest.TestCase):
     def test_image_rendering_and_shared_resource_cleanup(self):
         from PySide6.QtGui import QImage
         image=QImage(8,8,QImage.Format.Format_ARGB32);image.fill(Qt.GlobalColor.red)
-        image.save(str(Path(self.folder.name)/'image.png'))
+        image.save(str(Path(self.folder.name).resolve()/'image.png'))
         self.engine.run('let picture=gui.image("picture","image.png",20,20,40,40). call gui.run(0.05).')
         backend=self.engine.gui_backend;handle=backend.elements['picture']
         pixels=handle.widget.grab().toImage();ratio=pixels.devicePixelRatio()

@@ -18,7 +18,7 @@ class AcademyTests(unittest.TestCase):
     def setUpClass(cls):cls.app=QApplication.instance() or QApplication([])
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory();self.addCleanup(self.folder.cleanup)
-        self.path=Path(self.folder.name)/'academy.json'
+        self.path=Path(self.folder.name).resolve()/'academy.json'
     def wait(self,condition,seconds=10):
         deadline=time.monotonic()+seconds
         while not condition() and time.monotonic()<deadline:self.app.processEvents();time.sleep(.01)
@@ -37,7 +37,7 @@ class AcademyTests(unittest.TestCase):
     def test_restricted_imports_files_and_infinite_loops(self):
         for source in ('import gui.','import "other.dt".','write "bad" to file "../outside.txt".','import files. call files.write_text("C:/outside.txt","bad").','while true. print "loop". end while.'):
             result=evaluate({'lesson':'intro','source':source});self.assertFalse(result['success']);self.assertTrue(result['diagnostics'],result)
-        self.assertFalse((Path(self.folder.name)/'outside.txt').exists())
+        self.assertFalse((Path(self.folder.name).resolve()/'outside.txt').exists())
         source='let message="x"\nrepeat 14 times\nset message=message+message\nend repeat\nprint message'
         self.assertFalse(evaluate({'lesson':'intro','source':source})['success'])
         with tempfile.TemporaryDirectory() as folder:
@@ -86,7 +86,7 @@ class AcademyTests(unittest.TestCase):
         folder=Path(process.exercise_folder.name);self.assertTrue(folder.is_dir())
         runner.cancel();self.wait(lambda:not folder.exists())
     def test_back_to_hub_saves_answer_cancels_check_and_reopens_progress(self):
-        hub=LibraryHub(Path(self.folder.name)/'settings.json');self.addCleanup(hub.close)
+        hub=LibraryHub(Path(self.folder.name).resolve()/'settings.json');self.addCleanup(hub.close)
         hub.open_academy();window=hub.academy;hub.hide()
         window.editor.setPlainText('print "Hello"');window.check()
         window.home_button.click();self.app.processEvents()

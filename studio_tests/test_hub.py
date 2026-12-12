@@ -17,7 +17,7 @@ from deltatext_studio.dialogs import GuideDialog
 class ProjectTests(unittest.TestCase):
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup)
-        self.root=Path(self.folder.name)
+        self.root=Path(self.folder.name).resolve()
 
     def test_create_save_reopen_and_context(self):
         project=Project.create(self.root,'math','starter',('strings',))
@@ -88,7 +88,7 @@ class ProjectTests(unittest.TestCase):
 
 class HubTests(unittest.TestCase):
     def setUp(self):
-        self.folder=tempfile.TemporaryDirectory(); self.root=Path(self.folder.name)
+        self.folder=tempfile.TemporaryDirectory(); self.root=Path(self.folder.name).resolve()
         self.hub=LibraryHub(self.root/'preferences.json')
         self.hub.preferences['live_check']=False
         self.hub.show(); APP.processEvents()

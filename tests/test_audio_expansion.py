@@ -11,7 +11,7 @@ class AudioExpansionTests(unittest.TestCase):
     def setUpClass(cls):cls.app=QApplication.instance() or QApplication([])
     def setUp(self):
         self.folder=tempfile.TemporaryDirectory();self.addCleanup(self.folder.cleanup)
-        with wave.open(str(Path(self.folder.name)/'tone.wav'),'wb') as sound:
+        with wave.open(str(Path(self.folder.name).resolve()/'tone.wav'),'wb') as sound:
             sound.setnchannels(1);sound.setsampwidth(2);sound.setframerate(8000);sound.writeframes(b'\0\0'*8000)
         self.engine=Interpreter(base_directory=self.folder.name,output_fn=lambda value:None)
         self.engine.run('import audio.')

@@ -134,7 +134,7 @@ class ExpansionWorkerTests(unittest.TestCase):
         path=Path(self.folder.name,'broken.dt')
         path.write_text('function broken().\nprint 1/0.\nend function.')
         window=StudioWindow(settings_path=Path(self.folder.name,'prefs.json'))
-        window.preferences['live_check']=False; window.apply_preferences(); window.set_project(Path(self.folder.name))
+        window.preferences['live_check']=False; window.apply_preferences(); window.set_project(Path(self.folder.name).resolve())
         try:
             editor=window.current_editor(); source='import "broken.dt". call broken.broken().'
             editor.setPlainText(source); window.run_current()

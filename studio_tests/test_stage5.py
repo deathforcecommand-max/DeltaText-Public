@@ -17,7 +17,7 @@ class ProductivityTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.window = StudioWindow(settings_path=Path(self.folder.name) / "settings.json")
+        self.window = StudioWindow(settings_path=Path(self.folder.name).resolve() / "settings.json")
         self.window.set_project(self.folder.name)
         self.editor = self.window.current_editor()
 
