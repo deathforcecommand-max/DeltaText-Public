@@ -1,0 +1,20 @@
+import gui.
+let window=gui.window("controls","Interactive controls",480,420).
+let scroll=gui.scroll("scroll",10,10,450,390).
+call gui.layout(scroll,"vertical").
+let label=gui.label("label","DeltaText controls",0,0,400,35,scroll).
+let notes=gui.multiline("notes","Edit these notes",0,0,400,80,scroll).
+let check=gui.checkbox("check","Enable the button",0,0,400,35,scroll).
+let radio1=gui.radio("radio1","First choice",0,0,400,35,scroll).
+let radio2=gui.radio("radio2","Second choice",0,0,400,35,scroll).
+let button=gui.button("button","Click me",0,0,400,35,scroll).
+set button.enabled=false.
+function enabled(value).
+    set button.enabled=value.
+end function.
+function clicked().
+    set label.text=notes.text.
+end function.
+call gui.on(check,"change",enabled).
+call gui.on(button,"click",clicked).
+call gui.run().

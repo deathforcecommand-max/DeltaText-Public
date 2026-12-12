@@ -1,0 +1,4 @@
+#! Keep the support folder beside this program when running source.
+import "support/health.dt" as health_tools.
+print "After damage", health_tools.damage(100, 25).
+print "After healing", health_tools.heal(75, 20).

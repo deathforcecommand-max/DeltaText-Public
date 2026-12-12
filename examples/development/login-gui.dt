@@ -1,0 +1,16 @@
+#! A form demonstration only. It performs no real authentication or storage.
+import gui.
+let window=gui.window("login","Login form demonstration",460,280).
+let user=gui.input("user","",20,30,400,35).
+let password=gui.password("password","",20,85,400,35).
+let result=gui.label("result","Demo only: no account or password is saved.",20,180,420,70).
+let button=gui.button("login_action","Try demo",20,135,160,35).
+function login().
+    when length(user.text)>0 and length(password.text)>0.
+        set result.text="Both fields contain text. This is not authentication.".
+    else.
+        set result.text="Please fill in both fields.".
+    end when.
+end function.
+call gui.on(button,"click",login).
+call gui.run().

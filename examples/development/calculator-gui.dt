@@ -1,0 +1,27 @@
+import gui.
+let window=gui.window("calculator","DeltaText calculator",440,260).
+let first=gui.input("first","6",20,20,160,35).
+let second=gui.input("second","7",220,20,160,35).
+let operation=gui.dropdown("operation","Add",20,75,160,35).
+call gui.options(operation,["Add","Subtract","Multiply","Divide"]).
+let answer=gui.label("answer","Choose Calculate",20,175,380,40).
+let button=gui.button("calculate","Calculate",220,75,160,35).
+function calculate().
+    try.
+        local let a=decimal(first.text).
+        local let b=decimal(second.text).
+        when operation.value is 0.
+            set answer.text=string(a+b).
+        else when operation.value is 1.
+            set answer.text=string(a-b).
+        else when operation.value is 2.
+            set answer.text=string(a*b).
+        else.
+            set answer.text=string(a/b).
+        end when.
+    catch problem.
+        set answer.text=problem.message.
+    end try.
+end function.
+call gui.on(button,"click",calculate).
+call gui.run().

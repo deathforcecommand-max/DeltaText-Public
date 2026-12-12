@@ -1,0 +1,7 @@
+import math.
+function damage(health, amount).
+    return math.max(0, health - amount).
+end function.
+function heal(health, amount).
+    return math.min(100, health + amount).
+end function.

@@ -1,0 +1,12 @@
+repeat 3 times.
+    print text Hello World end text.
+end repeat.
+set health to 30.
+while health is greater than 0.
+    set health to health minus 10.
+    if health is 0.
+        print text Rest now end text.
+    else.
+        print health.
+    end if.
+end while.

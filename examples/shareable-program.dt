@@ -1,0 +1,9 @@
+#! Try this program, then choose Build Executable to share it.
+pset maximumhealth = 100.
+ask "Your name? ", store in name.
+print("Hello", name).
+let health = 75.
+if health is less than maximumhealth.
+    print("Get a medkit").
+end if.
+print((2 plus 3) multiply 4).

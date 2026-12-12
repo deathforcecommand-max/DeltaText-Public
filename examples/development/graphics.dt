@@ -1,0 +1,20 @@
+#! Graphics works without a Game project. Enter 3 frames for a quick automated check.
+import graphics.
+let frames=input("Frame count, or Enter to keep the window open: ").
+call graphics.window("Independent Graphics",600,360,"#080E0A").
+call graphics.font("Segoe UI").
+call graphics.layer(0).
+call graphics.rect(30,40,180,120,"#284630").
+call graphics.layer(1).
+call graphics.clip(60,60,240,160).
+call graphics.circle(150,120,80,[128,255,54,150]).
+call graphics.unclip().
+call graphics.text("DeltaText Graphics",30,270,"white",24).
+let box=graphics.entity("rotated",360,90,80,80,"orange").
+set box.rotation=25.
+call graphics.opacity(box,0.7).
+if frames is "".
+call graphics.run().
+else.
+call graphics.run(integer(frames)).
+end if.

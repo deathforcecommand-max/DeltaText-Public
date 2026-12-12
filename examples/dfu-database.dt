@@ -1,0 +1,13 @@
+#! A small text database, not a SQL server. Writes dfu-database.txt.
+import files.
+create table named entry.
+set entry.name = "Marcus".
+set entry.faction = "Death Force".
+set entry.role = "Scout".
+with open "dfu-database.txt" for writing as file.
+    write join("|", [entry.name, entry.faction, entry.role]) to file.
+end with.
+let fields = split(files.read_text("dfu-database.txt"), "|").
+print "Name:", fields[0].
+print "Faction:", fields[1].
+print "Role:", fields[2].

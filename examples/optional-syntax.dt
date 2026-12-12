@@ -1,0 +1,15 @@
+#! Original and optional spellings can share a program.
+plet maximumhealth = 100.
+pset faction to text Death Force end text.
+let health = maximumhealth.
+set name to "Marcus".
+if health = 100 and (name is "Marcus").
+    if faction != "Unknown".
+        print("Healthy", name).
+    end if.
+end if.
+print((2 plus 3) multiply 4).
+repeat 2 times.
+    print text Scan complete. end text.
+end repeat.
+print("He said \"Ready\".").

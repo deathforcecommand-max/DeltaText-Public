@@ -1,0 +1,9 @@
+import gui
+make window named app using gui.window("main","MAKE",400,200)
+make label named message using gui.label("message","Ready",20,20,250,40)
+make button named action using gui.button("go","Go",20,80,100,40)
+function clicked()
+set message.text="Clicked"
+end function
+call gui.on(action,"click",clicked)
+call gui.run()

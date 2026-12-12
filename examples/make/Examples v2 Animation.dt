@@ -1,0 +1,45 @@
+#! KEYFRAMES AND A TIMELINE
+#! This demo finishes by itself. It first completes, then repeats briefly.
+#! Times are seconds, not frame counts. WAS only checks recorded history.
+import graphics
+import animation
+make window using graphics.window("Examples v2 - Animation",560,240,"#080E0A")
+make object named box using graphics.entity("box",20,90,45,45,"lime")
+make animation named move using animation.make("move",box,"x",0.8)
+call animation.keyframe(move,0.8,450)
+call animation.easing(move,"ease_in_out")
+make animation named rotate using animation.make("rotate",box,"rotation",0.8)
+call animation.keyframe(rotate,0.8,360)
+make animation named color using animation.make("color",box,"color",0.8)
+call animation.keyframe(color,0.8,"orange")
+make animation named fade using animation.make("fade",box,"opacity",0.8)
+call animation.keyframe(fade,0.8,0.25)
+make timeline named together using animation.timeline("together")
+call animation.add(together,move)
+call animation.add(together,rotate)
+call animation.add(together,color)
+call animation.add(together,fade)
+call animation.start(together)
+call animation.run()
+check if together was completed,store in completed
+print "Completed once:",completed
+#! Loop the group rather than its individual timeline children.
+call animation.loop(together)
+call animation.restart(together)
+call animation.run(1.6)
+call animation.pause(together)
+check if together was paused,store in paused
+print "Paused:",paused
+call animation.resume(together)
+call animation.run(0.2)
+call animation.stop(together)
+check if together was stopped,store in stopped
+print "Stopped:",stopped
+#! Unload the timeline before unloading its children.
+call animation.unload(together)
+call animation.unload(move)
+call animation.unload(rotate)
+call animation.unload(color)
+call animation.unload(fade)
+call graphics.close()
+print "Animation demo complete"

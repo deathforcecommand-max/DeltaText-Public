@@ -1,0 +1,67 @@
+#! WASD: move. P: menu/pause. R: restart. Escape: close.
+#! Touch yellow supplies for points; the red guard costs health.
+import game2d.
+import random.
+import math.
+import files.
+let frames = input("Frames (empty = play until closed): ").
+call game2d.window("D.F.U - Supply Run", 800, 500, "#080E0A", 60).
+let player = game2d.entity("player", 80, 250, 28, 28, "#80FF36").
+set player.speed = 220.
+set player.health = 100.
+set player.inventory = [].
+let supply = game2d.entity("supply", 500, 250, 20, 20, "yellow").
+let guard = game2d.entity("guard", 650, 100, 32, 32, "red").
+let score = 0.
+let paused = false.
+let direction = 1.
+let seconds = 0.
+function reset().
+    set player.x = 80. set player.y = 250. set player.health = 100.
+    set player.inventory = []. set score = 0. set paused = false.
+end function.
+function keys(key).
+    if key is "P".
+        set paused = not paused. call game2d.pause(paused).
+    end if.
+    if key is "R". call game2d.restart(). end if.
+    if key is "ESCAPE". call game2d.close(). end if.
+end function.
+function clock(). set seconds = seconds + 1. end function.
+function collide(first, second).
+    if (first is "player" and second is "supply") or (second is "player" and first is "supply").
+        set score = score + 1. call push(player.inventory, "supply").
+        set supply.x = random.integer(60, 730). set supply.y = random.integer(80, 430).
+    end if.
+    if (first is "guard" and second is "player") or (second is "guard" and first is "player").
+        set player.health = math.max(0, player.health - 25).
+        if player.health is 0. set paused = true. call game2d.pause(true). end if.
+    end if.
+end function.
+function update(dt).
+    if game2d.key("W"). call game2d.move(player, 0, -player.speed*dt). end if.
+    if game2d.key("S"). call game2d.move(player, 0, player.speed*dt). end if.
+    if game2d.key("A"). call game2d.move(player, -player.speed*dt, 0). end if.
+    if game2d.key("D"). call game2d.move(player, player.speed*dt, 0). end if.
+    set player.x = math.max(0, math.min(772, player.x)).
+    set player.y = math.max(55, math.min(472, player.y)).
+    call game2d.move(guard, 0, direction*90*dt).
+    if guard.y > 440 or guard.y < 80. set direction = -direction. end if.
+end function.
+function draw().
+    call game2d.text(join("", ["Health ", string(player.health), " | Supplies ", string(score)]), 20, 28).
+    call game2d.rect(20, 36, player.health*2, 8, "lime").
+    call game2d.text("WASD move | P menu | R restart | Escape exit", 280, 28, "#C5CCD1", 12).
+    if paused.
+        call game2d.rect(200, 180, 400, 120, "#13271A").
+        call game2d.text("Paused - P resumes, R restarts", 220, 240, "white", 16).
+    end if.
+end function.
+call game2d.on("update", update). call game2d.on("draw", draw).
+call game2d.on("key_down", keys). call game2d.on("collision", collide).
+call game2d.on("restart", reset). call game2d.timer(1, clock, true).
+if frames is "". call game2d.run().
+else. call game2d.run(integer(frames)). end if.
+#! A plain text save shows how to use the existing file system with games.
+call files.write_text("dfu-game-save.txt", string(score)).
+print "Game closed. Supplies saved:", score.

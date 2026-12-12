@@ -1,0 +1,5 @@
+#! Use a new filename on a second run; MAKE never replaces a file.
+make file named "make-example.txt"
+write "Ready" to file "make-example.txt"
+read file "make-example.txt",store in contents
+print contents

@@ -1,0 +1,26 @@
+#! Answer yes to receive a discount. Local remaining ends with the if block.
+global let money = 20.
+global let total = 9.99.
+global let discounted = false.
+ask text Are you a soldier? end text, store in answer.
+if answer is text yes end text.
+    print("You can get your discount!").
+    global set total = 5.59.
+    global set discounted = true.
+end if.
+then do.
+    print("Discount confirmed").
+end then do.
+then if total was changed.
+    print("Your price has been updated").
+end then if.
+check if total was changed, store in priceChanged.
+if money is greater than or equal to total.
+    local let remaining = money minus total.
+    global set money = remaining.
+    print("Purchase completed").
+else.
+    print("You cannot afford this item").
+end if.
+print("Remaining money:").
+print(money).

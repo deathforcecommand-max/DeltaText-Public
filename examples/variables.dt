@@ -1,0 +1,8 @@
+pset maximumhealth to 100.
+plet year to 4089.
+set health to maximumhealth.
+let stamina to 75.
+set health to 80.
+let stamina to 50.
+print text Health end text, health, text of end text, maximumhealth.
+print text Stamina end text, stamina, text Year end text, year.

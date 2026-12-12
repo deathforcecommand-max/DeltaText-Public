@@ -1,0 +1,6 @@
+#! MAKE reuses CREATE TABLE and existing history.
+make table named soldier
+set soldier.health=100
+then if soldier was created
+print "Soldier created",soldier.health
+end then if

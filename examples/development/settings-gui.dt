@@ -1,0 +1,12 @@
+import gui.
+let window=gui.window("settings","Settings demonstration",460,360).
+let music=gui.checkbox("music","Music enabled",20,20,400,35).
+let volume=gui.slider("volume","",20,80,400,35).
+let quality=gui.dropdown("quality","Low",20,140,400,35).
+call gui.options(quality,["Low","Medium","High"]).
+let status=gui.label("status","Volume 0",20,210,400,40).
+function volume_changed(value).
+    set status.text=string(value).
+end function.
+call gui.on(volume,"change",volume_changed).
+call gui.run().

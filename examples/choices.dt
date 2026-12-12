@@ -1,0 +1,8 @@
+ask text Enter a number: end text, store in answer.
+if answer is text 1 end text.
+    print text You selected option one end text.
+else if answer == text 2 end text.
+    print text You selected option two end text.
+else.
+    print text Invalid answer end text.
+end if.

@@ -1,0 +1,97 @@
+{
+  "optional-terminators.dt": {
+    "input": "",
+    "output": "Get a medkit\nTotal: 15\nHealth: 75\nReady\n"
+  },
+  "beginner-examples.dt": {
+    "input": "Marcus\n",
+    "output": "Hello, world!\nHello, world!\nHealth: 75\nMaximum health: 100\nFaction: Death Force\nAddition: 8\nSubtraction: 6\nMultiplication: 12\nDivision: 5\nOrder of operations: 14\nWith parentheses: 20\nGet a medkit\nSilver medal\nSame: true\nAlso the same: true\nDifferent: true\nAlso different: true\nAt least ten: true\nYou unlock the door\nReady to continue\nScanning...\nScanning...\nScanning...\n3\n2\n1\nGo!\nFunction answer: 5\nFirst item: medkit\nItem count: 3\nCarrying: medkit\nCarrying: radio\nCarrying: ammo\nSoldier: Marcus\nSoldier health: 100\nUNIT READY\nCharacters: 10\nConverted number plus one: 13\nWhat is your name? Hello, Marcus\nAll examples finished!\n"
+  },
+  "hello.dt": {
+    "input": "",
+    "output": "Hello World\nWelcome to DeltaText\n"
+  },
+  "variables.dt": {
+    "input": "",
+    "output": "Health 80 of 100\nStamina 50 Year 4089\n"
+  },
+  "arithmetic.dt": {
+    "input": "",
+    "output": "19.5\n0.3\n"
+  },
+  "choices.dt": {
+    "input": "2\n",
+    "output": "Enter a number:You selected option two\n"
+  },
+  "loops.dt": {
+    "input": "",
+    "output": "Hello World\nHello World\nHello World\n20\n10\nRest now\n"
+  },
+  "files.dt": {
+    "input": "",
+    "output": "Welcome to the database\nNew information\n",
+    "files": {
+      "database.txt": "Welcome to the database\nNew information"
+    }
+  },
+  "optional-syntax.dt": {
+    "input": "",
+    "output": "Healthy Marcus\n20\nScan complete.\nScan complete.\nHe said \"Ready\".\n"
+  },
+  "shareable-program.dt": {
+    "input": "Marcus\n",
+    "output": "Your name? Hello Marcus\nGet a medkit\n20\n"
+  },
+  "calculator.dt": {
+    "input": "10\n2\n",
+    "output": "First number: Second number: Sum 12\nDifference 8\nProduct 20\nQuotient 5\n"
+  },
+  "functions-and-health.dt": {
+    "input": "",
+    "output": "Health 50\nGet a medkit\n"
+  },
+  "inventory.dt": {
+    "input": "",
+    "output": "Marcus has a medkit\nmedkit\nradio\nammo\nspeed 200\nUsed medkit Items left 2\n"
+  },
+  "managed-files.dt": {
+    "input": "",
+    "output": "First line Second line\nExists true\n",
+    "files": {
+      "managed-example.txt": "First line\nSecond line"
+    }
+  },
+  "dfu-database.dt": {
+    "input": "",
+    "output": "Name: Marcus\nFaction: Death Force\nRole: Scout\n",
+    "files": {
+      "dfu-database.txt": "Marcus|Death Force|Scout"
+    }
+  },
+  "modules.dt": {
+    "input": "",
+    "output": "After damage 75\nAfter healing 95\n"
+  },
+  "movement-2d.dt": {
+    "input": "8\n",
+    "output": "Frames (empty = play until closed): Movement demo closed\n",
+    "game2d": true
+  },
+  "collision-2d.dt": {
+    "input": "8\n",
+    "output": "Frames (empty = play until closed): Collision entries 1\n",
+    "game2d": true
+  },
+  "dfu-2d-game.dt": {
+    "input": "8\n",
+    "output": "Frames (empty = play until closed): Game closed. Supplies saved: 0\n",
+    "game2d": true,
+    "files": {
+      "dfu-game-save.txt": "0"
+    }
+  },
+  "scopes-history-discount.dt": {
+    "input": "yes\n",
+    "output": "Are you a soldier?You can get your discount!\nDiscount confirmed\nYour price has been updated\nPurchase completed\nRemaining money:\n14.41\n"
+  }
+}

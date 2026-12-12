@@ -1,0 +1,14 @@
+#! Repeating fade: the interface fades out and back in for two seconds.
+import gui.
+import animation.
+let window=gui.window("main","Repeating fade",420,200).
+let label=gui.label("title","DeltaText Animation",30,60,340,50).
+let fade=animation.make("fade",label,"opacity",0.6).
+call animation.keyframe(fade,0.3,0.1).
+call animation.keyframe(fade,0.6,1).
+call animation.easing(fade,"ease_in_out").
+call animation.loop(fade).
+call animation.start(fade).
+call animation.run(2).
+call animation.stop(fade).
+call gui.close().

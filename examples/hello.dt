@@ -1,0 +1,3 @@
+#! Your first DeltaText program.
+print text Hello World end text.
+print text Welcome to DeltaText end text.

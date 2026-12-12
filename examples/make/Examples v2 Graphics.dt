@@ -1,0 +1,33 @@
+#! GRAPHICS WITHOUT A GAME PROJECT
+#! Enter 3 for a quick test, or press Enter to keep the window open.
+#! Close the drawing window to finish an interactive run.
+import graphics
+let frames=input("Frames, or Enter to keep drawing: ")
+make window using graphics.window("Examples v2 - Graphics",600,360,"#080E0A")
+#! Lower layers draw first. A color list can include alpha (transparency).
+call graphics.layer(0)
+call graphics.rect(20,30,220,150,"#284630")
+call graphics.layer(1)
+call graphics.clip(60,50,240,160)
+call graphics.circle(150,120,90,[128,255,54,160])
+call graphics.unclip()
+#! This object is a mutable property table.
+make object named box using graphics.entity("box",360,80,60,60,"orange")
+set box.rotation=25
+set box.layer=2
+call graphics.scale(box,1.5,1.5)
+call graphics.opacity(box,0.7)
+#! Load an image and use it as a sprite. Assets need to be beside this example.
+make image named texture using graphics.image("Examples v2 sprite.png")
+make sprite named logo using graphics.sprite("logo",texture,360,200,70,70)
+call graphics.font("Segoe UI")
+call graphics.text("Layers, clipping, alpha and sprites",20,320,"white",18)
+if frames is ""
+    call graphics.run()
+else
+    call graphics.run(integer(frames))
+end if
+#! Remove image users before unloading their image.
+call graphics.remove(logo)
+call graphics.unload(texture)
+print "Graphics demo complete"

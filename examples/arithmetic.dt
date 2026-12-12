@@ -1,0 +1,7 @@
+set number to 10.
+set number to number plus 5.
+set number to number minus 2.
+set number to number multiply 3.
+set number to number divide 2.
+print number.
+print 0.1 plus 0.2.

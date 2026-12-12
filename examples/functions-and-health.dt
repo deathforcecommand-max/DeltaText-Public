@@ -1,0 +1,12 @@
+function damage(health, amount).
+    import math.
+    return math.max(0, health - amount).
+end function.
+let health = 100.
+for each hit in [12, 8, 30].
+    set health = damage(health, hit).
+end for.
+print "Health", health.
+if health < 75.
+    print "Get a medkit".
+end if.

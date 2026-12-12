@@ -1,0 +1,25 @@
+import game2d.
+let frames = input("Frames (empty = play until closed): ").
+call game2d.window("DeltaText - Collision demo", 640, 360, "#080E0A").
+let a = game2d.entity("alpha", 120, 120, 80, 80, "lime").
+let b = game2d.entity("bravo", 160, 140, 80, 80, "orange").
+let hits = 0.
+function collide(first, second).
+    set hits = hits + 1.
+    set b.color = "red".
+end function.
+function update(dt).
+    if game2d.key("D"). call game2d.move(b, 150*dt, 0). end if.
+    if game2d.key("A"). call game2d.move(b, -150*dt, 0). end if.
+    if game2d.pressed("ESCAPE"). call game2d.close(). end if.
+end function.
+function draw().
+    call game2d.text("A/D moves Bravo. Red marks a new overlap.", 20, 30).
+    call game2d.text(join("", ["Collision entries: ", string(hits)]), 20, 330).
+end function.
+call game2d.on("collision", collide).
+call game2d.on("update", update).
+call game2d.on("draw", draw).
+if frames is "". call game2d.run().
+else. call game2d.run(integer(frames)). end if.
+print "Collision entries", hits.

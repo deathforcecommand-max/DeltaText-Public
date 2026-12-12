@@ -1,0 +1,6 @@
+if true
+end if
+
+then do
+    open file "C:/Windows/System32/notepad.exe"
+end then do

@@ -1,0 +1,147 @@
+#! DELTATEXT EXAMPLES V2 - START HERE
+#! Use the separate MAKE build. Open this file and press F5.
+#! Each #! line is an explanation, not an instruction.
+#! Periods are optional at suitable newlines. Older period syntax still works.
+#! You can run the whole file or copy one section into a new tab.
+#! Window, game, animation and sound demos are in the other Examples v2 files.
+
+#! 1. DISPLAY TEXT
+print "=== EXAMPLES V2 ==="
+print text This is the English text form end text
+
+#! 2. MUTABLE AND PERMANENT VALUES
+#! let and set both create or update a changeable value.
+#! plet and pset protect a value in memory; they do not save it to disk.
+plet maximumHealth=100
+let health=maximumHealth
+set health=75
+print "Health:",health,"Maximum:",maximumHealth
+
+#! 3. NUMBERS, DECIMALS AND COMPARISONS
+let cost=(6+4)*3
+print "Cost:",cost
+print "Decimals:",12.50+2.50
+print "Equal:",health is 75
+print "Not equal:",health is not 100
+print "Symbols:",health==75,health!=100
+print "And / or:",health>0 and health<100,health==0 or health==75
+
+#! 4. MAKE A TABLE
+#! A table groups named properties. MAKE and CREATE both work.
+make table named soldier
+set soldier.name="Alex"
+set soldier.health=health
+print soldier.name,"has",soldier.health,"health"
+create table named olderStyle
+set olderStyle.score=10
+print "CREATE still works:",olderStyle.score
+
+#! 5. WHEN / IF AND ELSE
+#! WHEN is an alias of IF. It does not wait for something to happen.
+when health is 0 then
+    print "Health is zero"
+else when health is less than maximumHealth
+    print "A medkit would help"
+else
+    print "Ready"
+end when
+#! THEN DO runs because a condition above matched.
+then do
+    print "THEN DO: the condition matched"
+end then do
+#! THEN IF can test the saved result named previous.
+then if previous is true
+    print "THEN IF: previous is true"
+end then if
+
+#! 6. WAS AND CHECK
+#! WAS asks about the past once; it does not watch or wait for events.
+check if health was changed,store in healthChanged
+check if soldier was created,store in soldierCreated
+check if health<50,store in needsHelp
+print "Changed / created / below 50:",healthChanged,soldierCreated,needsHelp
+then if "A medkit would help" was printed
+    print "That exact message was printed earlier"
+end then if
+
+#! 7. GLOBAL AND LOCAL
+#! A local helper ends with its block. Global changes the program's value.
+global let coins=10
+if true
+    local let bonus=5
+    global set coins=coins+bonus
+    print "Inside the block:",bonus
+end if
+print "Coins after the block:",coins
+
+#! 8. FUNCTIONS
+function double(value)
+    local let result=value*2
+    return result
+end function
+print "Double 7:",double(7)
+check if double was called,store in usedFunction
+print "Function completed:",usedFunction
+
+#! 9. LISTS AND LOOPS
+let supplies=["water","bandage","food"]
+for each item in supplies
+    print "Supply:",item
+end for
+let count=0
+repeat 3 times
+    set count=count+1
+end repeat
+while count<5
+    set count=count+1
+end while
+print "Loop result:",count
+
+#! 10. IMPORT EXISTING LIBRARIES
+import math
+import strings
+import random
+import time
+print "Square root:",math.sqrt(81)
+print "Uppercase:",strings.upper("ready")
+call random.seed(42)
+print "Die roll:",random.integer(1,6)
+print "Monotonic clock:",time.now()
+
+#! 11. HANDLE A RUNTIME ERROR
+#! The program can recover from this division by zero with TRY/CATCH.
+try
+    print 10/0
+catch problem
+    print "Caught an error:",problem.code
+end try
+
+#! 12. MAKE, WRITE, APPEND AND READ A FILE
+#! The file is made beside this script, or in the project folder for an unsaved tab.
+#! Existing files are read without being replaced or appended to.
+#! MAKE FILE itself refuses to replace an existing file.
+import files
+let notesPath="examples-v2-notes.txt"
+try
+    if not files.exists(notesPath)
+        make file named notesPath
+        write "Hello from Examples v2" to file notesPath
+        append " - file demo complete" to file notesPath
+    end if
+    read file notesPath,store in notes
+    print "File contents:",notes
+catch problem
+    print "File demo stopped:",problem.message
+end try
+
+#! 13. INPUT
+#! Enter an answer in Studio's Output input box, then press Enter.
+ask "What is your name? ",store in visitor
+print "Hello",visitor
+#! The expression form is also available: let visitor=input("Your name? ")
+print "=== EXAMPLES V2 COMPLETE ==="
+
+#! NEXT: open Examples v2 Graphics, GUI, Game, Animation or Audio.
+#! Keep the supplied sprite and tone files beside those example files.
+#! Academy is available from the Studio Library Hub.
+#! OPEN is available in this public edition; see Open Notepad.dt.

@@ -1,0 +1,24 @@
+import gui.
+import math.
+global let Health=100.
+let window=gui.window("health_window","Health management",440,260).
+let label=gui.label("health","100",20,20,400,40).
+let bar=gui.progress("bar","",20,75,380,30).
+set bar.value=Health.
+let damage=gui.button("damage","Damage",20,140,160,40).
+let heal=gui.button("heal","Heal",220,140,160,40).
+function refresh().
+    set label.text=string(Health).
+    set bar.value=Health.
+end function.
+function hurt().
+    global set Health=math.max(0,Health-10).
+    call refresh().
+end function.
+function restore().
+    global set Health=math.min(100,Health+10).
+    call refresh().
+end function.
+call gui.on(damage,"click",hurt).
+call gui.on(heal,"click",restore).
+call gui.run().

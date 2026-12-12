@@ -1,0 +1,14 @@
+#! Writing mode replaces this example's data file. It never edits source.
+import files.
+with open "managed-example.txt" for writing as file.
+    write "First line\n" to file.
+end with.
+with open "managed-example.txt" for appending as file.
+    append "Second line" to file.
+end with.
+with open "managed-example.txt" for reading as file.
+    read line from file, store in first.
+    read from file, store in remaining.
+    print replace(first, "\n", ""), remaining.
+end with.
+print "Exists", files.exists("managed-example.txt").

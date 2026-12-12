@@ -1,0 +1,61 @@
+#! A SMALL TWO-SCENE GAME DEMO
+#! A/D or LEFT/RIGHT moves the character. SPACE changes scenes.
+#! Gravity is automatic after velocity enables the body.
+#! Collision response is basic rectangle separation, not a full physics engine.
+#! Enter 3 frames for a quick test, or Enter alone for interactive play.
+import game2d
+let frames=input("Frames, or Enter to play: ")
+make window using game2d.window("Examples v2 - Game",640,360,"#080E0A")
+make scene using game2d.scene("training")
+make scene using game2d.scene("rest")
+call game2d.change_scene("training")
+make image named texture using game2d.image("Examples v2 sprite.png")
+make sprite named player using game2d.sprite("player",texture,40,80,36,36)
+make object named floor using game2d.entity("floor",0,270,640,30,"#284630")
+make object named wall using game2d.entity("wall",330,160,35,110,"orange")
+call game2d.velocity(player,0,0)
+call game2d.gravity(0,120)
+#! The camera follows the character; positions remain world coordinates.
+call game2d.follow(player)
+function update(delta)
+    if game2d.scene_name() is "training"
+        if game2d.key("D") or game2d.key("RIGHT")
+            call game2d.move(player,120*delta,0)
+        end if
+        if game2d.key("A") or game2d.key("LEFT")
+            call game2d.move(player,0-120*delta,0)
+        end if
+        call game2d.resolve(player,floor)
+        call game2d.resolve(player,wall)
+    end if
+end function
+function keyDown(key)
+    if key is "SPACE"
+        if game2d.scene_name() is "training"
+            call game2d.change_scene("rest")
+        else
+            call game2d.change_scene("training")
+            call game2d.follow(player)
+        end if
+    end if
+end function
+function draw()
+    if game2d.scene_name() is "training"
+        call game2d.text("A/D moves - SPACE changes scene",15,30,"white",18)
+    else
+        call game2d.text("Rest scene - SPACE returns",15,100,"lime",24)
+    end if
+end function
+call game2d.on("update",update)
+call game2d.on("key_down",keyDown)
+call game2d.on("draw",draw)
+print "Stable player ID:",game2d.id(player)
+#! No Animation import is needed for movement, scenes or gravity.
+if frames is ""
+    call game2d.run()
+else
+    call game2d.run(integer(frames))
+end if
+call game2d.remove(player)
+call game2d.unload(texture)
+print "Game demo complete"

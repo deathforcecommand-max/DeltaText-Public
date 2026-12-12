@@ -1,0 +1,17 @@
+#! Independent Audio: the included quiet tone needs an actual output device.
+#! This demonstrates playback; automated tests mute it and do not prove audibility.
+import audio.
+let tone=audio.sound("assets/tone.wav").
+call audio.volume(tone,0.2).
+call audio.play(tone).
+call audio.run(0.12).
+call audio.pause(tone).
+call audio.run(0.02).
+call audio.resume(tone).
+call audio.run(0.6).
+check if tone was played,store in played.
+check if tone was paused,store in paused.
+print "Played:",played,"Paused:",paused.
+call audio.stop(tone).
+call audio.unload(tone).
+print "Audio demo finished".

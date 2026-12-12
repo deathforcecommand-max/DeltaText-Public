@@ -1,0 +1,17 @@
+#! A timeline moves and rotates a graphic together. The callback records completion.
+import graphics.
+import animation.
+call graphics.window("Moving and rotating",500,250).
+let box=graphics.entity("box",20,90,50,50,"lime").
+let move=animation.make("move",box,"x",1).
+call animation.keyframe(move,1,400).
+let rotate=animation.make("rotate",box,"rotation",1).
+call animation.keyframe(rotate,1,360).
+let timeline=animation.timeline("together").
+call animation.add(timeline,move).
+call animation.add(timeline,rotate).
+call animation.start(timeline).
+call animation.run().
+check if timeline was completed,store in finished.
+print finished.
+call graphics.close().

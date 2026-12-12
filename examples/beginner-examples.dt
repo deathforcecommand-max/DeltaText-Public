@@ -1,0 +1,171 @@
+#! DELTATEXT - SIMPLE EXAMPLES
+#! Open this file in Studio and press F5 to run all the examples.
+#! At the end, type your name in Output's input box and press Enter.
+#! You can also copy one example into a new tab to experiment with it.
+#! Each line starting with #! is a comment: it explains code but does not run.
+#! Finish each instruction with a period. Spaces at the start help readability.
+#! The examples use different variable names so they can run together.
+
+
+#! 1. PRINT A MESSAGE
+#! print displays something in Output.
+#! Quotation marks hold text. The English text/end text form also works.
+#! These two instructions display the same message.
+print "Hello, world!".
+print text Hello, world! end text.
+
+
+#! 2. MAKE AND CHANGE A VARIABLE
+#! A variable is a name that holds a value.
+#! let and set both create or update a mutable (changeable) variable.
+#! = and to both separate the name from its new value.
+let health = 100.
+set health to 75.
+print "Health:", health.
+#! Result: Health: 75
+
+
+#! 3. KEEP A VALUE PERMANENT
+#! plet and pset create permanent variables. Their values cannot be changed.
+#! Use these for values that should stay the same throughout your program.
+plet maximumHealth = 100.
+pset faction to "Death Force".
+print "Maximum health:", maximumHealth.
+print "Faction:", faction.
+#! Trying to set maximumHealth to another value would produce an error.
+
+
+#! 4. DO SIMPLE MATH
+#! English operators and symbols can be used together.
+#! Multiplication happens before addition. Parentheses change the order.
+print "Addition:", 5 plus 3.
+print "Subtraction:", 10 minus 4.
+print "Multiplication:", 3 multiply 4.
+print "Division:", 20 divide 4.
+print "Order of operations:", 2 + 3 * 4.
+print "With parentheses:", (2 + 3) * 4.
+#! Results: 8, 6, 12, 5, 14, and 20.
+
+
+#! 5. MAKE A CHOICE WITH IF AND ELSE
+#! if checks a condition. It runs its block when the condition is true.
+#! else runs when that condition is false. end if closes the whole choice.
+if health is less than maximumHealth.
+    print "Get a medkit".
+else.
+    print "You are at full health".
+end if.
+#! Since health is 75, this displays: Get a medkit
+
+
+#! 6. CHECK MORE THAN TWO POSSIBILITIES
+#! else if checks another condition if the earlier condition was false.
+let score = 7.
+if score >= 10.
+    print "Gold medal".
+else if score >= 5.
+    print "Silver medal".
+else.
+    print "Keep practicing".
+end if.
+#! Result: Silver medal
+
+
+#! 7. COMPARE VALUES
+#! A comparison produces true or false. It does not change either value.
+#! is and == both check equality. is not and != both check inequality.
+print "Same:", 5 is 5.
+print "Also the same:", 5 == 5.
+print "Different:", 5 is not 3.
+print "Also different:", 5 != 3.
+print "At least ten:", 10 is greater than or equal to 10.
+#! All five comparisons above produce true.
+
+
+#! 8. COMBINE CONDITIONS
+#! and requires both conditions to be true. or requires at least one.
+#! not reverses true and false. Boolean values do not use quotation marks.
+let hasKey = true.
+let doorLocked = true.
+if hasKey and doorLocked.
+    print "You unlock the door".
+end if.
+if health < 25 or not hasKey.
+    print "Be careful".
+else.
+    print "Ready to continue".
+end if.
+
+
+#! 9. REPEAT SOMETHING A FIXED NUMBER OF TIMES
+#! Everything between repeat and end repeat runs three times here.
+repeat 3 times.
+    print "Scanning...".
+end repeat.
+
+
+#! 10. REPEAT WHILE A CONDITION IS TRUE
+#! Change the counter each time so this loop can finish.
+#! This prints 3, 2, and 1, then displays Go!
+let countdown = 3.
+while countdown > 0.
+    print countdown.
+    set countdown = countdown - 1.
+end while.
+print "Go!".
+
+
+#! 11. REUSE CODE WITH A FUNCTION
+#! A function is a named piece of code you can call again.
+#! first and second are parameters: they receive the values in add(2, 3).
+#! return sends the answer back to the place where you called the function.
+function add(first, second).
+    return first plus second.
+end function.
+let answer = add(2, 3).
+print "Function answer:", answer.
+#! Result: Function answer: 5
+
+
+#! 12. KEEP SEVERAL ITEMS IN A LIST
+#! Square brackets create a list. Index 0 means the first item.
+#! for each visits every item, in order. length counts the items.
+let inventory = ["medkit", "radio", "ammo"].
+print "First item:", inventory[0].
+print "Item count:", length(inventory).
+for each item in inventory.
+    print "Carrying:", item.
+end for.
+
+
+#! 13. KEEP RELATED DETAILS IN A TABLE
+#! A table groups named properties. A dot accesses one property.
+#! Here, soldier.name and soldier.health belong to the same soldier table.
+create table named soldier.
+set soldier.name = "Marcus".
+set soldier.health = 100.
+print "Soldier:", soldier.name.
+print "Soldier health:", soldier.health.
+
+
+#! 14. WORK WITH TEXT AND CONVERT A NUMBER
+#! upper makes uppercase text. length counts its characters, including spaces.
+#! integer converts whole-number text into a number you can calculate with.
+let message = "Unit ready".
+print upper(message).
+print "Characters:", length(message).
+let convertedNumber = integer("12").
+print "Converted number plus one:", convertedNumber + 1.
+#! Results: UNIT READY, Characters: 10, Converted number plus one: 13
+
+
+#! 15. ASK THE PERSON RUNNING THE PROGRAM A QUESTION
+#! input returns the answer as text. Studio waits for you in Output.
+#! Type your answer in the input box, then press Enter or click Send.
+let playerName = input("What is your name? ").
+print "Hello,", playerName.
+#! The original ask form works too. To try it, remove #! from both lines below.
+#! ask text What is your name? end text, store in anotherName.
+#! print "Hello,", anotherName.
+
+print "All examples finished!".

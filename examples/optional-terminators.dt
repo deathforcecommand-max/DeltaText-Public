@@ -1,0 +1,23 @@
+#! Periods are optional at complete line endings. Both styles can be mixed.
+import math
+create table named soldier
+set soldier.health = 100
+
+function damage(health, amount)
+    return math.max(0, health - amount)
+end function
+
+set soldier.health = damage(soldier.health, 25)
+if soldier.health < 100
+    print "Get a medkit"
+end if
+
+#! Parentheses keep a longer expression together across lines.
+let total = (
+    12.50 +
+    2.50
+)
+print "Total:", total.
+
+#! Separate instructions on one line still need a period between them.
+print "Health:", soldier.health. print "Ready"

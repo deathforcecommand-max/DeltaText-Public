@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.vbs text eol=crlf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+# Newlines inside DeltaText literals are data; preserve source bytes.
+*.dt -text

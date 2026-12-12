@@ -1,0 +1,18 @@
+create table named soldier.
+set soldier.name = "Marcus".
+set soldier.health = 100.
+set soldier.inventory = ["medkit", "radio"].
+set soldier.stats = table().
+set soldier.stats.speed = 200.
+call push(soldier.inventory, "ammo").
+if contains(soldier.inventory, "medkit").
+    print soldier.name, "has a medkit".
+end if.
+for each item in soldier.inventory.
+    print item.
+end for.
+for each property in soldier.stats.
+    print property, soldier.stats[property].
+end for.
+let used = remove(soldier.inventory, 0).
+print "Used", used, "Items left", length(soldier.inventory).

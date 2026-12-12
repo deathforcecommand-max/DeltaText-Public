@@ -1,0 +1,8 @@
+#! Write creates or replaces the file, so this example can be run again.
+write text Welcome to the database end text
+to file text database.txt end text.
+#! This literal starts with a newline after its framing space.
+append text 
+New information end text to file text database.txt end text.
+read file text database.txt end text, store in contents.
+print contents.

@@ -1,0 +1,14 @@
+#! Commas and shorthand OR both accept a second answer. Final periods are optional.
+#! LOWER makes input lowercase; the choices must be lowercase too.
+ask text Are you a robot? end text, store in answer
+if lower(answer) is "yes", "y"
+    print "You answered yes."
+else if lower(answer) is "no" or "n"
+    print "Hmmm, are you sure?"
+    ask text I think you might be a robot end text, store in answer2
+    if lower(answer2) is "nuh uh tiwn", "no"
+        print "yuh uh"
+    end if
+else
+    print "Please answer yes or no."
+end if

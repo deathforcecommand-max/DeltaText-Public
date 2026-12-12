@@ -1,0 +1,28 @@
+#! Press SPACE to switch rooms; enter a frame count for an automatic check.
+import game2d.
+call game2d.window("Two scenes",640,360).
+let first=game2d.entity("first room marker",60,120,70,70,"lime").
+call game2d.scene("second").
+call game2d.change_scene("second").
+let second=game2d.entity("second room marker",400,120,70,70,"orange").
+call game2d.change_scene("default").
+function key_down(key).
+    when key is "SPACE".
+        if game2d.scene_name() is "default".
+            call game2d.change_scene("second").
+        else.
+            call game2d.change_scene("default").
+        end if.
+    end when.
+end function.
+function draw().
+    call game2d.text("SPACE changes scene",30,40).
+end function.
+call game2d.on("key_down",key_down).
+call game2d.on("draw",draw).
+let frames=input("Frames (empty = play): ").
+if frames is "".
+    call game2d.run().
+else.
+    call game2d.run(integer(frames)).
+end if.

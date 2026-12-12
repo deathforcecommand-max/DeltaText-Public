@@ -1,0 +1,34 @@
+#! A SMALL CLICKABLE HEALTH APP
+#! Click Damage or Heal, then close this window to finish.
+#! GUI properties are mutable, so use LET or named MAKE results.
+import gui
+import math
+import animation
+make window named app using gui.window("v2","Examples v2 - Health",440,260)
+make label named heading using gui.label("heading","Health",20,10,200,30)
+make label named number using gui.label("number","100",20,50,200,40)
+make progress named bar using gui.progress("bar","",20,100,390,25)
+make button named damage using gui.button("damage","Damage",20,160,180,40)
+make button named heal using gui.button("heal","Heal",230,160,180,40)
+global let health=100
+set bar.value=health
+function takeDamage()
+    global set health=math.max(0,health-25)
+    set number.text=string(health)
+    set bar.value=health
+end function
+function healPlayer()
+    global set health=math.min(100,health+25)
+    set number.text=string(health)
+    set bar.value=health
+end function
+#! ON registers real callbacks. WAS does not register clicks.
+call gui.on(damage,"click",takeDamage)
+call gui.on(heal,"click",healPlayer)
+#! Animation is explicitly imported as an optional extra.
+set heading.opacity=0.2
+make animation named fade using animation.make("fade",heading,"opacity",0.8)
+call animation.keyframe(fade,0.8,1)
+call animation.start(fade)
+call gui.run()
+print "GUI demo complete"

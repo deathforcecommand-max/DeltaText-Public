@@ -1,0 +1,15 @@
+#! Type two numbers. Conversion errors are handled in DeltaText.
+try.
+    let first = decimal(input("First number: ")).
+    let second = decimal(input("Second number: ")).
+    print "Sum", first + second.
+    print "Difference", first minus second.
+    print "Product", first * second.
+    if second != 0.
+        print "Quotient", first / second.
+    else.
+        print "Division needs a nonzero second number".
+    end if.
+catch problem.
+    print "Please enter numeric text:", problem.message.
+end try.

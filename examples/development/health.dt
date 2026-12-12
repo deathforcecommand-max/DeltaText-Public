@@ -1,0 +1,25 @@
+#! Press D for damage or H to heal. State is an ordinary global variable.
+import game2d.
+import math.
+global let Health=100.
+call game2d.window("Health and damage",640,360).
+function key_down(key).
+    when key is "D".
+        global set Health=math.max(0,Health minus 10).
+    else when key is "H".
+        global set Health=math.min(100,Health plus 10).
+    end when.
+end function.
+function draw().
+    call game2d.text("D damage / H heal",30,40).
+    call game2d.text("Health:",30,80).
+    call game2d.text(string(Health),140,80).
+end function.
+call game2d.on("key_down",key_down).
+call game2d.on("draw",draw).
+let frames=input("Frames (empty = play): ").
+if frames is "".
+    call game2d.run().
+else.
+    call game2d.run(integer(frames)).
+end if.

@@ -1,0 +1,44 @@
+#! SOUND WITHOUT A GAME WINDOW
+#! Keep Examples v2 tone.wav beside this file. Output depends on your device.
+#! The included tone is short; volume starts low. Close/Stop can end a run.
+import audio
+make sound named tone using audio.sound("Examples v2 tone.wav")
+make music named music using audio.music("Examples v2 tone.wav")
+call audio.volume(tone,0.2)
+call audio.volume(music,0.2)
+call audio.master(0.5)
+call audio.sound_volume(0.8)
+call audio.music_volume(0.4)
+function finished()
+    print "Sound completion callback"
+end function
+call audio.on_complete(tone,finished)
+#! PLAY starts asynchronously. RUN pumps events when no window loop is running.
+call audio.play(tone)
+call audio.run(0.12)
+call audio.pause(tone)
+call audio.resume(tone)
+call audio.run(0.6)
+#! Allow a little extra decoder time on a busy computer.
+let waits=0
+while not audio.completed(tone) and waits<20
+    call audio.run(0.1)
+    set waits=waits+1
+end while
+check if tone was played,store in played
+check if tone was paused,store in paused
+check if tone was completed,store in completed
+print "Played / paused / completed:",played,paused,completed
+#! Music and sound can overlap, with separate channel volumes.
+call audio.loop(music)
+call audio.play(music)
+call audio.play(tone)
+call audio.run(0.2)
+call audio.mute()
+call audio.run(0.1)
+call audio.unmute()
+call audio.stop(tone)
+call audio.stop(music)
+call audio.unload(tone)
+call audio.unload(music)
+print "Audio demo complete"
